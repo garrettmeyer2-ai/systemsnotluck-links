@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Systems Not Luck — Automation Builds</title>
+<meta name="description" content="The exact software stack behind the automations in my videos. Free workflows, honest tool picks, recurring value.">
+<meta name="robots" content="noindex">
+<style>
+:root{
+  --c-pale:#E9ECEC; --c-mist:#C9D2D4; --c-steel:#8C9A9E; --c-ink:#11171B;
+  --c-surface:#FFFFFF; --radius:4px; --ease:160ms ease-out;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--c-ink);color:var(--c-pale);font-family:'Archivo',system-ui,sans-serif;line-height:1.6;min-height:100vh}
+.wrap{max-width:520px;margin:0 auto;padding:64px 24px 96px}
+.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--c-steel);text-align:center;margin-bottom:16px}
+h1{font-size:28px;letter-spacing:.04em;line-height:1.16;font-weight:800;text-align:center;text-transform:uppercase}
+.sub{color:var(--c-steel);text-align:center;font-size:15px;margin:16px 0 48px}
+.btn{display:block;width:100%;padding:18px 24px;margin-bottom:16px;background:var(--c-pale);color:var(--c-ink);
+  border:1px solid var(--c-pale);border-radius:var(--radius);text-decoration:none;text-align:center;
+  font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:13px;transition:all var(--ease)}
+.btn:hover{background:#fff;border-color:#fff}
+.btn.ghost{background:transparent;color:var(--c-pale);border-color:var(--c-steel)}
+.btn.ghost:hover{border-color:var(--c-pale);background:rgba(233,236,236,.06)}
+.section{margin-top:96px}
+h2{font-size:16px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin-bottom:8px}
+.section p{color:var(--c-steel);font-size:14px;margin-bottom:24px}
+.tool{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px;
+  border:1px solid rgba(201,210,212,.18);border-radius:var(--radius);margin-bottom:8px;transition:all var(--ease)}
+.tool:hover{border-color:var(--c-steel);background:rgba(233,236,236,.03)}
+.tool .name{font-weight:700;font-size:14px;letter-spacing:.02em}
+.tool .what{color:var(--c-steel);font-size:12.5px;margin-top:2px}
+.tool a{color:var(--c-pale);text-decoration:none;font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+  border:1px solid var(--c-steel);border-radius:var(--radius);padding:8px 14px;white-space:nowrap;transition:all var(--ease)}
+.tool a:hover{border-color:var(--c-pale)}
+.tool .soon{color:var(--c-steel);font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+  border:1px dashed rgba(140,154,158,.5);border-radius:var(--radius);padding:8px 14px;white-space:nowrap}
+.disclose{margin-top:48px;color:var(--c-steel);font-size:12px;text-align:center;line-height:1.7}
+footer{margin-top:64px;text-align:center;color:var(--c-steel);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Systems, not luck</div>
+  <h1>Systems <span style="color:var(--c-steel)">Not</span> Luck</h1>
+  <p class="sub">The exact software behind every automation in my videos. No fluff, real builds.</p>
+
+  <a class="btn" href="#tools">The tool stack I actually use</a>
+  <a class="btn ghost" href="#tools" data-slot="featured">This week's build: missed-call text-back</a>
+  <a class="btn ghost" href="#tools" data-slot="template">Free workflow template</a>
+
+  <div class="section" id="tools">
+    <h2>The Tool Stack</h2>
+    <p>Every tool from the videos, in one place. If a tool is not linked yet, the video that uses it is not out yet.</p>
+
+    <div class="tool"><div><div class="name">GoHighLevel</div><div class="what">The CRM and automation spine in most builds</div></div><span class="soon" data-tool="gohighlevel">Coming soon</span></div>
+    <div class="tool"><div><div class="name">n8n</div><div class="what">The workflow engine for the build-alongs</div></div><span class="soon" data-tool="n8n">Coming soon</span></div>
+    <div class="tool"><div><div class="name">Apollo</div><div class="what">Lead lists in minutes, free tier works</div></div><span class="soon" data-tool="apollo">Coming soon</span></div>
+    <div class="tool"><div><div class="name">ElevenLabs</div><div class="what">The AI voices you hear in the videos</div></div><span class="soon" data-tool="elevenlabs">Coming soon</span></div>
+    <div class="tool"><div><div class="name">Framer</div><div class="what">Every site in the before-and-after videos</div></div><span class="soon" data-tool="framer">Coming soon</span></div>
+    <div class="tool"><div><div class="name">Instantly</div><div class="what">Outbound campaigns, shown for education</div></div><span class="soon" data-tool="instantly">Coming soon</span></div>
+  </div>
+
+  <p class="disclose">Some links are affiliate links. If you sign up through them I earn a commission at no cost to you. I only list tools I actually use in the builds.</p>
+  <footer>@systemsnotluck &middot; Systems, not luck</footer>
+</div>
+</body>
+</html>
