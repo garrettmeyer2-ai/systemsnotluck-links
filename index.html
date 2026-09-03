@@ -87,17 +87,37 @@ footer{margin-top:64px;text-align:center;color:var(--c-steel);font-size:11px;let
     <div class="tpl">
       <div class="name">Website Form to GHL Lead Sync</div>
       <div class="what">Catches a website form submission and drops the lead into GoHighLevel, tagged by what they asked for.</div>
-      <a href="#template-form">Get the file</a>
+      <a href="#template-form" data-template="n8n-form-to-crm">Get the file</a>
     </div>
     <div class="tpl">
       <div class="name">AI Call-to-CRM: Sales Call to GHL</div>
       <div class="what">Turns a call recording into a written CRM note, a sentiment tag, and a next step in GoHighLevel.</div>
-      <a href="#template-form">Get the file</a>
+      <a href="#template-form" data-template="n8n-call-to-crm">Get the file</a>
     </div>
 
     <div id="template-form">
-      <!-- FORM_EMBED -->
-      <p class="form-note">No email needed yet, grab it directly: <a href="templates/n8n-form-to-crm.zip">form-to-crm.zip</a> &middot; <a href="templates/n8n-call-to-crm.zip">call-to-crm.zip</a> &middot; <a href="templates/">browse the template vault</a></p>
+      <p class="form-note" id="form-which">Pick a template above, drop your email, and the file plus the 5-step setup lands in your inbox.</p>
+      <iframe src="https://api.leadconnectorhq.com/widget/form/W9yiMckzBnDlYQP9deBx?template_requested=n8n-form-to-crm"
+        style="width:100%;height:100%;border:none;border-radius:4px"
+        id="inline-W9yiMckzBnDlYQP9deBx" data-layout="{'id':'INLINE'}"
+        data-trigger-type="alwaysShow" data-form-name="Systems Not Luck - Template Vault"
+        data-height="432" data-layout-iframe-id="inline-W9yiMckzBnDlYQP9deBx"
+        data-form-id="W9yiMckzBnDlYQP9deBx" title="Systems Not Luck - Template Vault"></iframe>
+      <script src="https://link.msgsndr.com/js/form_embed.js"></script>
+      <script>
+      (function(){
+        var names={"n8n-form-to-crm":"Website Form to GHL Lead Sync","n8n-call-to-crm":"AI Call-to-CRM: Sales Call to GHL"};
+        var f=document.getElementById("inline-W9yiMckzBnDlYQP9deBx"), w=document.getElementById("form-which");
+        document.querySelectorAll("[data-template]").forEach(function(a){
+          a.addEventListener("click",function(){
+            var t=a.getAttribute("data-template");
+            f.src="https://api.leadconnectorhq.com/widget/form/W9yiMckzBnDlYQP9deBx?template_requested="+t;
+            w.textContent="You picked: "+names[t]+". Drop your email and the file plus the 5-step setup lands in your inbox.";
+          });
+        });
+      })();
+      </script>
+      <p class="form-note">Prefer no email? Grab it directly: <a href="templates/n8n-form-to-crm.zip">form-to-crm.zip</a> &middot; <a href="templates/n8n-call-to-crm.zip">call-to-crm.zip</a> &middot; <a href="templates/">browse the template vault</a></p>
     </div>
   </div>
 
