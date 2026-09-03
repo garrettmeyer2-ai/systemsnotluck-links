@@ -1,0 +1,32 @@
+{
+  "meeting_title": "Discovery Call - Northline Roofing",
+  "share_url": "https://fathom.video/share/sample-northline",
+  "recording_start_time": "2026-09-03T14:00:00Z",
+  "recording_end_time": "2026-09-03T14:27:00Z",
+  "recorded_by": { "email": "you@example.com", "name": "Your Name" },
+  "calendar_invitees": [
+    { "name": "Your Name", "email": "you@example.com" },
+    { "name": "Jordan Reyes", "email": "jordan@northline-test.example.com" }
+  ],
+  "default_summary": {
+    "markdown_formatted": "Jordan runs a 12-person roofing company. Losing track of leads after estimates go out. Currently using spreadsheets. Budget approved for a CRM this quarter. Wants a working demo before committing. Next step: demo scheduled Thursday 10am."
+  },
+  "action_items": [
+    { "description": "Send Jordan the demo link and agenda before Thursday" },
+    { "description": "Prepare estimate-followup automation example for the demo" }
+  ],
+  "transcript": [
+    { "speaker": { "display_name": "You" }, "text": "Thanks for making time, Jordan. You mentioned in your email that follow-up is where things fall apart. Walk me through what happens after an estimate goes out." },
+    { "speaker": { "display_name": "Jordan" }, "text": "Honestly? It goes into a spreadsheet and then it depends on whether anyone remembers. We sent out forty-one estimates last quarter and I can tell you maybe fifteen got a second touch. The rest just... sat there." },
+    { "speaker": { "display_name": "You" }, "text": "So roughly twenty-six estimates with no follow-up at all. What is an average job worth for you?" },
+    { "speaker": { "display_name": "Jordan" }, "text": "Roofs start around eight thousand. Full replacements average maybe eighteen thousand. So yeah, I have done that math and I try not to think about it." },
+    { "speaker": { "display_name": "You" }, "text": "Understood. What have you tried so far?" },
+    { "speaker": { "display_name": "Jordan" }, "text": "We bought a CRM seat two years ago. Nobody filled it in after calls, so within a month it was stale and everyone went back to the spreadsheet. That is my real fear with any new system, that it depends on my crew leads typing notes they will never type." },
+    { "speaker": { "display_name": "You" }, "text": "That is the exact problem we remove. The system writes its own notes from the calls, updates the contact, tags the deal temperature, and queues the follow-up. Nobody on your team types anything." },
+    { "speaker": { "display_name": "Jordan" }, "text": "If it genuinely runs itself, that changes things. What does something like this cost?" },
+    { "speaker": { "display_name": "You" }, "text": "For your size, setup lands around fifteen hundred and then it runs month to month. I would rather show you than tell you though. If I set up a working demo with one of your real estimate scenarios, would Thursday work?" },
+    { "speaker": { "display_name": "Jordan" }, "text": "Thursday morning works. I have budget approved for this quarter, so if the demo holds up we can move fast. Ten o'clock?" },
+    { "speaker": { "display_name": "You" }, "text": "Ten it is. I will send the link and a short agenda today. Anything you want me to make sure the demo covers?" },
+    { "speaker": { "display_name": "Jordan" }, "text": "The estimate follow-up piece. If I can see an estimate go out and the system chase it without a human touching it, you will have my attention." }
+  ]
+}

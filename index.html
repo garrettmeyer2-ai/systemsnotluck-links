@@ -40,7 +40,22 @@ h2{font-size:16px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;
 .tool a:hover{border-color:var(--c-pale)}
 .tool .soon{color:var(--c-steel);font-size:12px;letter-spacing:.08em;text-transform:uppercase;
   border:1px dashed rgba(140,154,158,.5);border-radius:var(--radius);padding:8px 14px;white-space:nowrap}
+.start-row{display:flex;gap:8px;margin-bottom:8px}
+.start-row a{flex:1;text-align:center;color:var(--c-pale);text-decoration:none;font-size:12px;letter-spacing:.08em;
+  text-transform:uppercase;border:1px solid var(--c-steel);border-radius:var(--radius);padding:14px 10px;transition:all var(--ease)}
+.start-row a:hover{border-color:var(--c-pale);background:rgba(233,236,236,.06)}
+.tpl{padding:16px;border:1px solid rgba(201,210,212,.18);border-radius:var(--radius);margin-bottom:8px;transition:all var(--ease)}
+.tpl:hover{border-color:var(--c-steel);background:rgba(233,236,236,.03)}
+.tpl .name{font-weight:700;font-size:14px;letter-spacing:.02em;margin-bottom:2px}
+.tpl .what{color:var(--c-steel);font-size:12.5px;margin-bottom:12px}
+.tpl a{display:inline-block;color:var(--c-pale);text-decoration:none;font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+  border:1px solid var(--c-steel);border-radius:var(--radius);padding:8px 14px;transition:all var(--ease)}
+.tpl a:hover{border-color:var(--c-pale)}
+#template-form{margin-top:8px;padding:16px;border:1px dashed rgba(140,154,158,.5);border-radius:var(--radius)}
+.form-note{color:var(--c-steel);font-size:12.5px;margin-top:12px}
+.form-note a{color:var(--c-pale)}
 .disclose{margin-top:48px;color:var(--c-steel);font-size:12px;text-align:center;line-height:1.7}
+.disclose p{margin-bottom:6px}
 footer{margin-top:64px;text-align:center;color:var(--c-steel);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
 </style>
 </head>
@@ -57,13 +72,39 @@ footer{margin-top:64px;text-align:center;color:var(--c-steel);font-size:11px;let
 
   <a class="btn" href="#tools">The tool stack I actually use</a>
   <a class="btn ghost" href="#tools" data-slot="featured">This week's build: missed-call text-back</a>
-  <a class="btn ghost" href="#tools" data-slot="template">Free workflow template</a>
+  <a class="btn ghost" href="#templates" data-slot="template">Free workflow template</a>
+
+  <div class="start-row">
+    <a href="start/ghl/">Start with GoHighLevel</a>
+    <a href="start/n8n/">Start with n8n</a>
+  </div>
+
+  <div class="section" id="templates">
+    <h2>Free Templates</h2>
+    <p>Two n8n workflows from the videos. Import-ready, with the 5-step setup included.</p>
+
+    <div class="tpl">
+      <div class="name">Website Form to GHL Lead Sync</div>
+      <div class="what">Catches a website form submission and drops the lead into GoHighLevel, tagged by what they asked for.</div>
+      <a href="#template-form">Get the file</a>
+    </div>
+    <div class="tpl">
+      <div class="name">AI Call-to-CRM: Sales Call to GHL</div>
+      <div class="what">Turns a call recording into a written CRM note, a sentiment tag, and a next step in GoHighLevel.</div>
+      <a href="#template-form">Get the file</a>
+    </div>
+
+    <div id="template-form">
+      <!-- FORM_EMBED -->
+      <p class="form-note">No email needed yet, grab it directly: <a href="templates/n8n-form-to-crm.zip">form-to-crm.zip</a> &middot; <a href="templates/n8n-call-to-crm.zip">call-to-crm.zip</a> &middot; <a href="templates/">browse the template vault</a></p>
+    </div>
+  </div>
 
   <div class="section" id="tools">
     <h2>The Tool Stack</h2>
     <p>Every tool from the videos, in one place. If a tool is not linked yet, the video that uses it is not out yet.</p>
 
-    <div class="tool"><div><div class="name">GoHighLevel</div><div class="what">The CRM and automation spine in most builds</div></div><span class="soon" data-tool="gohighlevel">Coming soon</span></div>
+    <div class="tool"><div><div class="name">GoHighLevel</div><div class="what">The CRM and automation spine in most builds</div></div><a href="https://www.gohighlevel.com/?fp_ref=1pdnbf" target="_blank" rel="noopener" data-tool="gohighlevel">Start free trial</a></div>
     <div class="tool"><div><div class="name">n8n</div><div class="what">The workflow engine for the build-alongs</div></div><span class="soon" data-tool="n8n">Coming soon</span></div>
     <div class="tool"><div><div class="name">Apollo</div><div class="what">Lead lists in minutes, free tier works</div></div><span class="soon" data-tool="apollo">Coming soon</span></div>
     <div class="tool"><div><div class="name">ElevenLabs</div><div class="what">The AI voices you hear in the videos</div></div><span class="soon" data-tool="elevenlabs">Coming soon</span></div>
@@ -71,7 +112,10 @@ footer{margin-top:64px;text-align:center;color:var(--c-steel);font-size:11px;let
     <div class="tool"><div><div class="name">Instantly</div><div class="what">Outbound campaigns, shown for education</div></div><span class="soon" data-tool="instantly">Coming soon</span></div>
   </div>
 
-  <p class="disclose">Some links are affiliate links. If you sign up through them I earn a commission at no cost to you. I only list tools I actually use in the builds.</p>
+  <div class="disclose">
+    <p>Some links are affiliate links. If you sign up through them I earn a commission at no cost to you. I only list tools I actually use in the builds.</p>
+    <p>The videos use AI-generated voice and visuals; the builds and replies are real.</p>
+  </div>
   <footer>@systemsnotluck &middot; Systems, not luck</footer>
 </div>
 </body>

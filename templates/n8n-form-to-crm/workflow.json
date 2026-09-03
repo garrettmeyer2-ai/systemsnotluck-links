@@ -1,0 +1,149 @@
+{
+  "name": "Demo S4: Website Form → GHL Lead Sync",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "form-lead",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "b1000000-0000-4000-8000-000000000001",
+      "name": "Webhook: Form Submit",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "form-lead"
+    },
+    {
+      "parameters": {
+        "jsCode": "let b = $json.body;\nif (typeof b === 'string') { try { b = JSON.parse(b); } catch (e) { b = {}; } }\nif (!b || typeof b !== 'object') b = $json;\nconst name = String(b.name || '').trim();\nconst parts = name.split(' ').filter(Boolean);\nconst firstName = parts[0] || '';\nconst lastName = parts.slice(1).join(' ');\nconst svc = String(b.service || '').toLowerCase();\nlet tag = 'tire-kicker';\nif (svc.includes('quote')) tag = 'quote-request';\nelse if (svc.includes('support')) tag = 'support';\nreturn [{ json: {\n  firstName, lastName,\n  email: String(b.email || ''),\n  phone: String(b.phone || ''),\n  service: String(b.service || ''),\n  message: String(b.message || ''),\n  source: 'website-form',\n  tag\n} }];"
+      },
+      "id": "b1000000-0000-4000-8000-000000000002",
+      "name": "Tag by Service",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://services.leadconnectorhq.com/contacts/upsert",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  locationId: 'YOUR_LOCATION_ID',\n  email: $json.email,\n  firstName: $json.firstName,\n  lastName: $json.lastName,\n  phone: $json.phone,\n  source: $json.source\n}) }}",
+        "options": {}
+      },
+      "id": "b1000000-0000-4000-8000-000000000003",
+      "name": "GHL: Upsert Contact",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        520,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "GHL Private Integration (Bearer header)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://services.leadconnectorhq.com/contacts/{{ $json.contact.id }}/tags",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ tags: [ $('Tag by Service').item.json.tag ] }) }}",
+        "options": {}
+      },
+      "id": "b1000000-0000-4000-8000-000000000004",
+      "name": "GHL: Add Tags",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        780,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "GHL Private Integration (Bearer header)"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Webhook: Form Submit": {
+      "main": [
+        [
+          {
+            "node": "Tag by Service",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tag by Service": {
+      "main": [
+        [
+          {
+            "node": "GHL: Upsert Contact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GHL: Upsert Contact": {
+      "main": [
+        [
+          {
+            "node": "GHL: Add Tags",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

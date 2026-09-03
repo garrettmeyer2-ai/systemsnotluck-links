@@ -1,0 +1,376 @@
+{
+  "name": "AI Call-to-CRM: Fathom → GHL (Ops Pack WF1)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "fathom-call-ingest",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "a1000000-0000-4000-8000-000000000001",
+      "name": "Fathom Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "fathom-call-ingest"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Extract the fields we need from Fathom's new-meeting-content-ready payload.\n// Payload schema: https://developers.fathom.ai/api-reference/webhook-payloads/new-meeting-content-ready\nconst p = $json.body || $json;\n\nconst title = p.meeting_title || p.title || 'Untitled call';\nconst shareUrl = p.share_url || p.url || '';\nconst startedAt = p.recording_start_time || p.scheduled_start_time || '';\nconst endedAt = p.recording_end_time || p.scheduled_end_time || '';\n\n// Who recorded it (you / your closer) vs. the prospect.\nconst recordedBy = p.recorded_by || {};\nconst internalEmail = (recordedBy.email || '').toLowerCase();\nconst internalDomain = internalEmail.split('@')[1] || '';\n\n// First external invitee = the prospect. Falls back to first invitee that isn't the recorder.\nconst invitees = Array.isArray(p.calendar_invitees) ? p.calendar_invitees : [];\nlet prospect = invitees.find(i => {\n  const em = (i.email || '').toLowerCase();\n  return em && em !== internalEmail && em.split('@')[1] !== internalDomain;\n}) || invitees.find(i => (i.email || '').toLowerCase() !== internalEmail) || {};\n\nconst prospectEmail = (prospect.email || '').toLowerCase();\nconst prospectName = prospect.name || prospect.display_name || (prospectEmail ? prospectEmail.split('@')[0] : 'Unknown');\n\n// Transcript → plain text, capped so the AI call stays cheap.\nconst MAX_CHARS = 24000;\nlet transcriptText = '';\nif (Array.isArray(p.transcript)) {\n  transcriptText = p.transcript\n    .map(t => `${(t.speaker && t.speaker.display_name) || 'Speaker'}: ${t.text}`)\n    .join('\\n');\n}\nif (transcriptText.length > MAX_CHARS) {\n  transcriptText = transcriptText.slice(0, MAX_CHARS) + '\\n[...transcript truncated for length...]';\n}\n\nconst fathomSummary = (p.default_summary && p.default_summary.markdown_formatted) || '';\nconst actionItems = Array.isArray(p.action_items)\n  ? p.action_items.map(a => a.description).filter(Boolean)\n  : [];\n\nif (!prospectEmail) {\n  // Internal-only meeting or no invitee email. Still log it, but flag it.\n  return {\n    skip_crm: true,\n    title, shareUrl, startedAt, endedAt,\n    prospectName: 'INTERNAL / NO EXTERNAL INVITEE', prospectEmail: '',\n    transcriptText, fathomSummary, actionItems\n  };\n}\n\nreturn {\n  skip_crm: false,\n  title, shareUrl, startedAt, endedAt,\n  prospectName, prospectEmail,\n  transcriptText, fathomSummary, actionItems\n};"
+      },
+      "id": "a1000000-0000-4000-8000-000000000002",
+      "name": "Extract Call Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "anthropic-version",
+              "value": "2023-06-01"
+            },
+            {
+              "name": "content-type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  model: 'claude-haiku-4-5-20251001',\n  max_tokens: 1024,\n  messages: [{\n    role: 'user',\n    content: `You are a sales operations analyst. Analyze this sales call and return ONLY valid JSON, no markdown fences, with exactly these keys:\\n{\\n  \"crm_note\": \"a structured call note: 2-3 sentence outcome summary, then bullet lines for pain points, objections, budget or timeline signals, and agreed next step\",\\n  \"next_step\": \"the single agreed next step in one line, or 'none agreed'\",\\n  \"tags\": [\"2-4 short lowercase kebab-case tags describing deal stage and temperature, e.g. discovery-done, hot-lead, pricing-discussed, follow-up-needed\"],\\n  \"sentiment\": \"hot | warm | cold\",\\n  \"one_liner\": \"one sentence for a daily digest: who, what happened, what is next\"\\n}\\n\\nCALL TITLE: ${$json.title}\\nPROSPECT: ${$json.prospectName} <${$json.prospectEmail}>\\n\\nFATHOM SUMMARY:\\n${$json.fathomSummary || '(none)'}\\n\\nACTION ITEMS:\\n${($json.actionItems || []).join('; ') || '(none)'}\\n\\nTRANSCRIPT:\\n${$json.transcriptText || '(transcript not included)'}`\n  }]\n}) }}",
+        "options": {}
+      },
+      "id": "a1000000-0000-4000-8000-000000000003",
+      "name": "AI: Analyze Call (Claude)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "Anthropic API (x-api-key header)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Parse Claude's JSON answer and merge it with the call data.\nconst call = $('Extract Call Data').item.json;\nlet raw = '';\ntry {\n  raw = $json.content[0].text;\n} catch (e) {\n  raw = '';\n}\nlet ai = {};\ntry {\n  // Strip accidental code fences before parsing.\n  ai = JSON.parse(raw.replace(/^```(json)?/m, '').replace(/```\\s*$/m, '').trim());\n} catch (e) {\n  ai = {\n    crm_note: 'AI analysis failed to parse. Raw output:\\n' + raw,\n    next_step: 'review manually',\n    tags: ['ai-parse-failed'],\n    sentiment: 'warm',\n    one_liner: `${call.prospectName}: call logged, AI analysis needs manual review.`\n  };\n}\nif (!Array.isArray(ai.tags)) ai.tags = [];\nai.tags = ai.tags.concat(['fathom-call-logged']);\n\nreturn { ...call, ai };"
+      },
+      "id": "a1000000-0000-4000-8000-000000000004",
+      "name": "Parse AI JSON",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.skip_crm }}",
+              "rightValue": false,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a1000000-0000-4000-8000-000000000005",
+      "name": "Has External Prospect?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        880,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://services.leadconnectorhq.com/contacts/upsert",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  locationId: 'YOUR_LOCATION_ID',\n  email: $json.prospectEmail,\n  name: $json.prospectName\n}) }}",
+        "options": {}
+      },
+      "id": "a1000000-0000-4000-8000-000000000006",
+      "name": "GHL: Upsert Contact",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1100,
+        -100
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "GHL Private Integration (Bearer header)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://services.leadconnectorhq.com/contacts/{{ $json.contact.id }}/tags",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ tags: $('Parse AI JSON').item.json.ai.tags }) }}",
+        "options": {}
+      },
+      "id": "a1000000-0000-4000-8000-000000000007",
+      "name": "GHL: Add Tags",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1320,
+        -100
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "GHL Private Integration (Bearer header)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://services.leadconnectorhq.com/contacts/{{ $('GHL: Upsert Contact').item.json.contact.id }}/notes",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  body: `CALL: ${$('Parse AI JSON').item.json.title}\\nWHEN: ${$('Parse AI JSON').item.json.startedAt}\\nRECORDING: ${$('Parse AI JSON').item.json.shareUrl}\\nSENTIMENT: ${$('Parse AI JSON').item.json.ai.sentiment}\\nNEXT STEP: ${$('Parse AI JSON').item.json.ai.next_step}\\n\\n${$('Parse AI JSON').item.json.ai.crm_note}`\n}) }}",
+        "options": {}
+      },
+      "id": "a1000000-0000-4000-8000-000000000008",
+      "name": "GHL: Create Call Note",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1540,
+        -100
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "GHL Private Integration (Bearer header)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "REPLACE_WITH_YOUR_SHEET"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "Call Log"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "date": "={{ $('Parse AI JSON').item.json.startedAt }}",
+            "prospect": "={{ $('Parse AI JSON').item.json.prospectName }}",
+            "email": "={{ $('Parse AI JSON').item.json.prospectEmail }}",
+            "call_title": "={{ $('Parse AI JSON').item.json.title }}",
+            "sentiment": "={{ $('Parse AI JSON').item.json.ai.sentiment }}",
+            "next_step": "={{ $('Parse AI JSON').item.json.ai.next_step }}",
+            "one_liner": "={{ $('Parse AI JSON').item.json.ai.one_liner }}",
+            "recording_url": "={{ $('Parse AI JSON').item.json.shareUrl }}"
+          }
+        },
+        "options": {}
+      },
+      "id": "a1000000-0000-4000-8000-000000000009",
+      "name": "Log to Call Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1760,
+        0
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "name": "Google Sheets account"
+        }
+      },
+      "disabled": true
+    }
+  ],
+  "connections": {
+    "Fathom Webhook": {
+      "main": [
+        [
+          {
+            "node": "Extract Call Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Call Data": {
+      "main": [
+        [
+          {
+            "node": "AI: Analyze Call (Claude)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI: Analyze Call (Claude)": {
+      "main": [
+        [
+          {
+            "node": "Parse AI JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse AI JSON": {
+      "main": [
+        [
+          {
+            "node": "Has External Prospect?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has External Prospect?": {
+      "main": [
+        [
+          {
+            "node": "GHL: Upsert Contact",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log to Call Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GHL: Upsert Contact": {
+      "main": [
+        [
+          {
+            "node": "GHL: Add Tags",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GHL: Add Tags": {
+      "main": [
+        [
+          {
+            "node": "GHL: Create Call Note",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GHL: Create Call Note": {
+      "main": [
+        [
+          {
+            "node": "Log to Call Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
