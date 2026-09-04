@@ -77,7 +77,7 @@ function mdToHtml(md) {
   return html;
 }
 
-const targets = ['n8n-call-to-crm', 'n8n-form-to-crm'];
+const targets = ['n8n-call-to-crm', 'n8n-form-to-crm', 'ghl-missed-call-textback'];
 const out = {};
 for (const t of targets) {
   const mdPath = path.join(__dirname, t, 'README.md');
