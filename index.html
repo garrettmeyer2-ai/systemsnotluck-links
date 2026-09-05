@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Systems Not Luck — Automation Builds</title>
+<title>Systems Not Luck, Automation Builds</title>
 <meta name="description" content="The exact software stack behind the automations in my videos. Free workflows, honest tool picks, recurring value.">
 <meta name="robots" content="noindex">
 <style>
@@ -57,6 +57,53 @@ h2{font-size:16px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;
 .disclose{margin-top:48px;color:var(--c-steel);font-size:12px;text-align:center;line-height:1.7}
 .disclose p{margin-bottom:6px}
 footer{margin-top:64px;text-align:center;color:var(--c-steel);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+
+/* hero jump row */
+.jump{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 20px;margin:-8px 0 32px}
+.jump a{display:inline-flex;align-items:center;min-height:36px;color:var(--c-steel);text-decoration:none;
+  font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid transparent;transition:all var(--ease)}
+.jump a:hover{color:var(--c-pale);border-bottom-color:rgba(140,154,158,.5)}
+
+/* left-aligned section eyebrow */
+.section>.eyebrow{text-align:left;margin-bottom:10px}
+
+/* the software (rich tool rows) */
+.tool.rich{align-items:flex-start;padding:18px 16px}
+.tool .body{min-width:0;flex:1}
+.tool .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tool .tag{color:var(--c-steel);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  border:1px solid rgba(201,210,212,.18);border-radius:var(--radius);padding:2px 7px}
+.tool .meta{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;color:var(--c-steel);
+  font-size:11px;letter-spacing:.04em;line-height:1.6}
+.tool .meta a{color:var(--c-pale);text-decoration:underline;text-underline-offset:2px;
+  text-decoration-color:rgba(140,154,158,.5);border:none;padding:0;font-size:11px;letter-spacing:.04em;
+  text-transform:none;white-space:normal;transition:all var(--ease)}
+.tool .meta a:hover{text-decoration-color:var(--c-pale)}
+.tool .action{flex-shrink:0;padding-top:2px}
+@media (max-width:479px){
+  .tool.rich{flex-direction:column}
+  .tool.rich .action{width:100%}
+  .tool.rich .action a,.tool.rich .action .soon{display:block;width:100%;text-align:center}
+}
+
+/* who's behind this */
+.about .grid{display:grid;grid-template-columns:1fr;gap:24px;align-items:start;margin-top:20px}
+.about .photo{width:120px;height:120px;object-fit:cover;object-position:center top;
+  border:1px solid rgba(140,154,158,.5);border-radius:var(--radius);
+  filter:grayscale(1) contrast(1.05);transition:all var(--ease)}
+.about .photo:hover{filter:grayscale(.6) contrast(1.05);border-color:var(--c-pale)}
+.about .text p{font-size:14.5px;line-height:1.7;color:var(--c-pale);margin-bottom:14px}
+.about .text p:last-child{margin-bottom:0}
+.rules{margin-top:32px;border:1px solid rgba(201,210,212,.18);border-radius:var(--radius);padding:4px 20px}
+.rules .row{display:grid;grid-template-columns:1fr;gap:4px;padding:16px 0;border-bottom:1px solid rgba(201,210,212,.18)}
+.rules .row:last-child{border-bottom:none}
+.rules .k{color:var(--c-steel);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;padding-top:2px}
+.rules .v{font-size:13.5px;line-height:1.6;color:var(--c-pale)}
+@media (min-width:560px){
+  .about .grid{grid-template-columns:160px 1fr;gap:28px}
+  .about .photo{width:160px;height:160px}
+  .rules .row{grid-template-columns:140px 1fr;gap:16px}
+}
 </style>
 </head>
 <body>
@@ -70,6 +117,12 @@ footer{margin-top:64px;text-align:center;color:var(--c-steel);font-size:11px;let
     <a href="https://www.youtube.com/@systemsnotluck" rel="me">YouTube</a>
     <a href="https://www.tiktok.com/@systemsnotluck" rel="me">TikTok</a>
   </div>
+
+  <nav class="jump" aria-label="On this page">
+    <a href="#templates">Downloads</a>
+    <a href="#tools">Software</a>
+    <a href="#about">About</a>
+  </nav>
 
   <a class="btn" href="#tools">The tool stack I actually use</a>
   <a class="btn ghost" href="#tools" data-slot="featured">This week's build: missed-call text-back</a>
@@ -128,15 +181,91 @@ footer{margin-top:64px;text-align:center;color:var(--c-steel);font-size:11px;let
   </div>
 
   <div class="section" id="tools">
-    <h2>The Tool Stack</h2>
-    <p>Every tool from the videos, in one place. If a tool is not linked yet, the video that uses it is not out yet.</p>
+    <span class="eyebrow">The software</span>
+    <h2>Every tool in the videos, and what it does</h2>
+    <p>Some of these are affiliate links: sign up through one and I earn a commission at no cost to you. I only list tools I actually build with. If a tool is not linked yet, the video that uses it is not out yet.</p>
 
-    <div class="tool"><div><div class="name">GoHighLevel</div><div class="what">The CRM and automation spine in most builds</div></div><a href="https://www.gohighlevel.com/?fp_ref=1pdnbf" target="_blank" rel="noopener" data-tool="gohighlevel">Start free trial</a></div>
-    <div class="tool"><div><div class="name">n8n</div><div class="what">The workflow engine for the build-alongs</div></div><span class="soon" data-tool="n8n">Coming soon</span></div>
-    <div class="tool"><div><div class="name">Apollo</div><div class="what">Lead lists in minutes, free tier works</div></div><span class="soon" data-tool="apollo">Coming soon</span></div>
-    <div class="tool"><div><div class="name">ElevenLabs</div><div class="what">The AI voices you hear in the videos</div></div><span class="soon" data-tool="elevenlabs">Coming soon</span></div>
-    <div class="tool"><div><div class="name">Framer</div><div class="what">Every site in the before-and-after videos</div></div><span class="soon" data-tool="framer">Coming soon</span></div>
-    <div class="tool"><div><div class="name">Instantly</div><div class="what">Outbound campaigns, shown for education</div></div><span class="soon" data-tool="instantly">Coming soon</span></div>
+    <div class="tool rich">
+      <div class="body">
+        <div class="top"><div class="name">GoHighLevel</div></div>
+        <div class="what">The CRM and automation spine in most builds: missed-call text-back, review requests, pipelines.</div>
+        <div class="meta">
+          <span>14-day free trial, then from $97/mo</span>
+          <span>Used in: <a href="templates/ghl-missed-call-textback/">Missed-Call Text-Back snapshot</a></span>
+          <a href="start/ghl/">What to expect</a>
+        </div>
+      </div>
+      <div class="action"><a href="https://www.gohighlevel.com/?fp_ref=1pdnbf" target="_blank" rel="noopener" data-tool="gohighlevel">Start free trial</a></div>
+    </div>
+
+    <div class="tool rich">
+      <div class="body">
+        <div class="top"><div class="name">n8n</div></div>
+        <div class="what">The workflow engine behind every build-along. Webhooks in, AI in the middle, CRM out.</div>
+        <div class="meta">
+          <span>Free if you self-host, cloud plans from about $24/mo</span>
+          <span>Used in: <a href="templates/">Form to CRM</a>, <a href="templates/">Call to CRM</a></span>
+          <a href="start/n8n/">What to expect</a>
+        </div>
+      </div>
+      <div class="action"><span class="soon" data-tool="n8n">Link coming</span></div>
+    </div>
+
+    <div class="tool rich">
+      <div class="body">
+        <div class="top"><div class="name">Fathom</div><span class="tag">No affiliate link</span></div>
+        <div class="what">Records and transcribes the sales calls that the Call-to-CRM template reads.</div>
+        <div class="meta">
+          <span>Free plan</span>
+          <span>Used in: <a href="templates/">Call to CRM</a></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tool rich">
+      <div class="body">
+        <div class="top"><div class="name">Apollo</div></div>
+        <div class="what">Lead lists and contact data in minutes for the outbound builds.</div>
+        <div class="meta"><span>Free plan, no card</span></div>
+      </div>
+      <div class="action"><span class="soon" data-tool="apollo">Link coming</span></div>
+    </div>
+
+    <div class="tool rich">
+      <div class="body">
+        <div class="top"><div class="name">ElevenLabs</div></div>
+        <div class="what">The AI voice you hear in every video.</div>
+        <div class="meta"><span>Free plan, no card</span></div>
+      </div>
+      <div class="action"><span class="soon" data-tool="elevenlabs">Link coming</span></div>
+    </div>
+
+    <div class="tool rich">
+      <div class="body">
+        <div class="top"><div class="name">Framer</div></div>
+        <div class="what">The site builder in the before-and-after website videos.</div>
+        <div class="meta"><span>Free to build, paid to publish on your own domain</span></div>
+      </div>
+      <div class="action"><span class="soon" data-tool="framer">Link coming</span></div>
+    </div>
+  </div>
+
+  <div class="section about" id="about">
+    <span class="eyebrow">Who's behind this</span>
+    <h2>A real person, one build a week</h2>
+    <div class="grid">
+      <img class="photo" src="assets/garrett.jpg" alt="Garrett, the builder behind Systems Not Luck" width="160" height="160" loading="lazy">
+      <div class="text">
+        <p>I'm Garrett. I started in sales, dialing for a software company and watching good leads go cold because nobody had time to follow up. So I taught myself to build the automations that follow up for you.</p>
+        <p>Those builds became Gyzor AI, a small company that put working systems into real businesses: missed calls answered in seconds, reviews asked for on time, leads landing in the CRM without anyone typing. By day I now do the same work full time as an AI automation engineer.</p>
+        <p>Systems Not Luck is where I hand the builds over. The videos are faceless and AI-voiced so I can ship one every week around a day job. The templates, the setup steps, and the replies to your comments are me.</p>
+      </div>
+    </div>
+    <div class="rules">
+      <div class="row"><span class="k">Value first</span><span class="v">Every video ends with something you can copy for free: the snapshot, the workflow file, the exact settings.</span></div>
+      <div class="row"><span class="k">Free tier proof</span><span class="v">I build on the free plan or the trial, so you are never told to spend money to follow along.</span></div>
+      <div class="row"><span class="k">Only what I run</span><span class="v">Every tool on this page is one I use in my own account. If a video has not shipped yet, the link is not here yet.</span></div>
+    </div>
   </div>
 
   <div class="disclose">
