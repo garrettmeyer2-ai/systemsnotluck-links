@@ -1,0 +1,63 @@
+{
+  "baselineCommit": "71e73dbd20759730537b28e336c87aff7dc47c96",
+  "note": "ElevenLabs was an existing untracked user draft. Prices are preserved source copy, not newly researched prices.",
+  "pages": {
+    "index.html": {
+      "sha256": "a3fd3b6d72033f3370590353ee55e2d33bc4945852a89c0d82a4c8c69e9ef508",
+      "outbound": [
+        "https://www.instagram.com/systemsnotluck/",
+        "https://www.youtube.com/@systemsnotluck",
+        "https://www.tiktok.com/@systemsnotluck",
+        "https://affiliates.gohighlevel.com/?fp_ref=1pdnbf&share=FcJmUrl3NwrHngClZg4G",
+        "https://api.leadconnectorhq.com/widget/form/W9yiMckzBnDlYQP9deBx?template_requested=n8n-form-to-crm",
+        "https://api.leadconnectorhq.com/widget/form/W9yiMckzBnDlYQP9deBx?template_requested=",
+        "https://www.gohighlevel.com/?fp_ref=1pdnbf"
+      ]
+    },
+    "start/ghl/index.html": {
+      "sha256": "4304fba694bed30518664f2234311d02c11f4782e0a30aa97da6a535b3903f07",
+      "outbound": [
+        "https://affiliates.gohighlevel.com/?fp_ref=1pdnbf&share=FcJmUrl3NwrHngClZg4G",
+        "https://www.gohighlevel.com/?fp_ref=1pdnbf"
+      ]
+    },
+    "start/n8n/index.html": {
+      "sha256": "c96d0e67f0516f8dfd9d506f3bd91a5cae79796b50ac0ec4231c033b2730b5fb",
+      "outbound": []
+    },
+    "start/elevenlabs/index.html": {
+      "sha256": "7f542baf9a424472565ce22d48d3caa884f0d69a926df73d2e7dafefb225bff9",
+      "outbound": []
+    },
+    "templates/index.html": {
+      "sha256": "5dc276f16e81bf42ecc99efec33af3f3fdb7d360beda9a7ff18c541519df0a3a",
+      "outbound": [
+        "https://affiliates.gohighlevel.com/?fp_ref=1pdnbf&share=FcJmUrl3NwrHngClZg4G"
+      ]
+    },
+    "templates/ghl-missed-call-textback/index.html": {
+      "sha256": "b12de883eb19dcb262994441dc8a79cb6d86ee800de7db40e44378028f3c7e5f",
+      "outbound": [
+        "https://affiliates.gohighlevel.com/?fp_ref=1pdnbf&share=FcJmUrl3NwrHngClZg4G"
+      ]
+    }
+  },
+  "prices": {
+    "index.html": [
+      "14-day free trial, then from $97/mo",
+      "Free if you self-host, cloud plans from about $24/mo",
+      "Free plan",
+      "Free plan, no card",
+      "Free to build, paid to publish on your own domain"
+    ],
+    "start/ghl/index.html": [
+      "GoHighLevel costs $97 to $297/mo depending on plan. There is no free-forever tier, but every plan opens with a 14-day free trial."
+    ],
+    "start/n8n/index.html": [
+      "n8n is free if you self-host it, or free for a limited trial on n8n Cloud. Either way you do not need to pay to follow along."
+    ],
+    "start/elevenlabs/index.html": [
+      "ElevenLabs has a free tier, no card required. Voice cloning needs the Starter plan, around $5/mo, the cheapest paid unlock in this whole roster."
+    ]
+  }
+}
