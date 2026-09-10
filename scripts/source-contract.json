@@ -40,6 +40,13 @@
       "outbound": [
         "https://affiliates.gohighlevel.com/?fp_ref=1pdnbf&share=FcJmUrl3NwrHngClZg4G"
       ]
+    },
+    "guide/ghl-missed-call-textback/index.html": {
+      "sha256": "4ccf8fe099f95732683d0f253e70baa0d1f9e22c0d0c819488f5f56cea1bddc7",
+      "outbound": [
+        "https://www.gohighlevel.com/?fp_ref=1pdnbf",
+        "https://affiliates.gohighlevel.com/?fp_ref=1pdnbf&share=FcJmUrl3NwrHngClZg4G"
+      ]
     }
   },
   "prices": {

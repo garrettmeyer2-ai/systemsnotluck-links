@@ -6,7 +6,7 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 import {chrome} from './chrome-pipe.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const preview=path.join(root,'_preview');fs.mkdirSync(preview,{recursive:true});
-const pages=['index.html','start/ghl/index.html','start/n8n/index.html','start/elevenlabs/index.html','templates/index.html','templates/ghl-missed-call-textback/index.html'];
+const pages=['index.html','start/ghl/index.html','start/n8n/index.html','start/elevenlabs/index.html','templates/index.html','templates/ghl-missed-call-textback/index.html','guide/ghl-missed-call-textback/index.html'];
 const widths=[360,390,430,1280];
 const label=p=>p==='index.html'?'index':p.replace('/index.html','').replaceAll('/','-');
 const commands=[];const results=[];
@@ -59,5 +59,5 @@ try{
   for(const [,href] of html.matchAll(/href="([^\"]+)"/g)){if(/^(https?:|#)/.test(href))continue;const u=new URL(href,pathToFileURL(path.join(root,p)));const dest=fileURLToPath(u);assert(fs.existsSync(dest),`Missing local target ${p}: ${href}`);if(u.hash&&dest.endsWith('.html'))assert(fs.readFileSync(dest,'utf8').includes(`id="${u.hash.slice(1)}"`),`Missing anchor ${href}`);}
   const weight=Buffer.byteLength(html)+fs.statSync(path.join(root,'assets/archivo-latin.woff2')).size+(p==='index.html'?fs.statSync(path.join(root,'assets/garrett.jpg')).size:0);assert(weight<300000);report.maxLocalBytes=Math.max(report.maxLocalBytes,weight);
  }
- fs.writeFileSync(path.join(preview,'verification.json'),JSON.stringify(report,null,2));console.log(`All 48 page/width/scheme checks passed; max local page weight ${report.maxLocalBytes} bytes.`);
+ fs.writeFileSync(path.join(preview,'verification.json'),JSON.stringify(report,null,2));console.log(`All ${pages.length*widths.length*2} page/width/scheme checks passed; max local page weight ${report.maxLocalBytes} bytes.`);
 }finally{await c.close();}
