@@ -47,6 +47,13 @@
         "https://www.gohighlevel.com/?fp_ref=1pdnbf",
         "https://affiliates.gohighlevel.com/?fp_ref=1pdnbf&share=FcJmUrl3NwrHngClZg4G"
       ]
+    },
+    "guide/ghl-review-request/index.html": {
+      "sha256": "1d26317436f7ce14a1fa4fa6c781a67087931c4cb92976f70c9420c6a6173de4",
+      "outbound": [
+        "https://www.gohighlevel.com/?fp_ref=1pdnbf",
+        "https://affiliates.gohighlevel.com/?fp_ref=1pdnbf&share=FcJmUrl3NwrHngClZg4G"
+      ]
     }
   },
   "prices": {

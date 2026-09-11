@@ -6,7 +6,7 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 import {chrome} from './chrome-pipe.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const preview=path.join(root,'_preview');fs.mkdirSync(preview,{recursive:true});
-const pages=['index.html','start/ghl/index.html','start/n8n/index.html','start/elevenlabs/index.html','templates/index.html','templates/ghl-missed-call-textback/index.html','guide/ghl-missed-call-textback/index.html'];
+const pages=['index.html','start/ghl/index.html','start/n8n/index.html','start/elevenlabs/index.html','templates/index.html','templates/ghl-missed-call-textback/index.html','guide/ghl-missed-call-textback/index.html','guide/ghl-review-request/index.html'];
 const widths=[360,390,430,1280];
 const label=p=>p==='index.html'?'index':p.replace('/index.html','').replaceAll('/','-');
 const commands=[];const results=[];
